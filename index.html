@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarginLens — Multi-Currency Shopify, Etsy &amp; Amazon Profit Margin Calculator</title>
+  <meta name="description" content="Free local-first multi-currency profit margin calculator and batch SKU CSV profit auditor for Shopify, Etsy, and Amazon FBA sellers. Calculate true net profit, FX spread, platform fees, and break-even ROAS with zero data upload." />
+  <meta property="og:title" content="MarginLens — Multi-Currency E-Commerce Profit &amp; SKU Margin Analyzer" />
+  <meta property="og:description" content="Spot money-losing SKUs in seconds. 100% browser-local financial calculations for Shopify, Etsy &amp; Amazon sellers." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MarginLens",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "19.00",
+      "priceCurrency": "USD"
+    },
+    "description": "Local-first multi-currency profit margin calculator and batch SKU CSV analyzer for Shopify, Etsy, and Amazon sellers."
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">M</span>
+        <span>MarginLens</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#calculator" data-goto-tab="single">Calculator</a>
+        <a href="#batch" data-goto-tab="batch">Batch CSV Audit</a>
+        <a href="#pricing" data-goto-tab="pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="badge-privacy" title="All calculations run locally in your browser">● 100% Local · Zero Upload</span>
+        <span class="badge-pro" id="proStatusBadge">FREE PLAN</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-row">
+        <div>
+          <h1>Multi-Currency E-Commerce Profit &amp; Margin Analyzer</h1>
+          <p>
+            Calculate true net profit, hidden FX conversion spreads, marketplace fees, and break-even ROAS for
+            <strong>Shopify, Etsy &amp; Amazon FBA</strong> sellers. Your financial CSV files never leave your browser.
+          </p>
+        </div>
+        <div class="no-print">
+          <button class="btn btn-primary" data-goto-tab="batch">Audit SKU CSV Now →</button>
+        </div>
+      </div>
+
+      <div class="tabs no-print" role="tablist">
+        <button class="tab-btn active" data-tab="single" role="tab">1. Single SKU Calculator (Free)</button>
+        <button class="tab-btn" data-tab="batch" role="tab">2. Batch CSV Profit Audit</button>
+        <button class="tab-btn" data-tab="pricing" role="tab">3. Lifetime Pro ($19)</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: SINGLE SKU -->
+    <section id="tab-single" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">Cost &amp; Marketplace Inputs</h2>
+          <p class="card-sub" id="presetNote">2.9% + $0.30 payment fee, ~1.5% international FX spread</p>
+
+          <div class="preset-pills" role="group" aria-label="Marketplace Presets">
+            <button class="pill active" data-preset="shopify">Shopify</button>
+            <button class="pill" data-preset="etsy">Etsy Standard</button>
+            <button class="pill" data-preset="etsy_offsite">Etsy + Offsite Ads</button>
+            <button class="pill" data-preset="amazon">Amazon FBA</button>
+            <button class="pill" data-preset="custom">Custom</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="inSellCurrency">Selling Currency</label>
+              <select id="inSellCurrency">
+                <option value="USD" selected>USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="CAD">CAD (CA$)</option>
+                <option value="AUD">AUD (A$)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inCostCurrency">Supplier / Cost Currency</label>
+              <select id="inCostCurrency">
+                <option value="CNY" selected>CNY (¥)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="inSellPrice">Selling Price (in Selling Currency)</label>
+              <input id="inSellPrice" type="number" step="0.01" min="0" value="49.90" />
+            </div>
+            <div class="field">
+              <label for="inShipCharged">Shipping Charged to Buyer</label>
+              <input id="inShipCharged" type="number" step="0.01" min="0" value="4.90" />
+            </div>
+
+            <div class="field">
+              <label for="inUnitCost">Product Unit Cost / COGS (Cost Currency)</label>
+              <input id="inUnitCost" type="number" step="0.01" min="0" value="68" />
+            </div>
+            <div class="field">
+              <label for="inShipCost">Shipping &amp; Packaging Cost (Cost Currency)</label>
+              <input id="inShipCost" type="number" step="0.01" min="0" value="42" />
+            </div>
+
+            <div class="field">
+              <label for="inAdCost">Ad Spend per Order / CPA (Selling Currency)</label>
+              <input id="inAdCost" type="number" step="0.01" min="0" value="11.50" />
+            </div>
+            <div class="field">
+              <label for="inRefundRate">Estimated Refund / Return Rate (%)</label>
+              <input id="inRefundRate" type="number" step="0.1" min="0" max="90" value="3.0" />
+            </div>
+
+            <div class="field">
+              <label for="inPlatformFee">Marketplace + Payment Fee (%)</label>
+              <input id="inPlatformFee" type="number" step="0.1" min="0" value="2.9" />
+            </div>
+            <div class="field">
+              <label for="inFixedFee">Fixed Fee per Order (USD)</label>
+              <input id="inFixedFee" type="number" step="0.05" min="0" value="0.30" />
+            </div>
+
+            <div class="field">
+              <label for="inFxSpread">FX Conversion Spread (%)</label>
+              <input id="inFxSpread" type="number" step="0.1" min="0" value="1.5" />
+            </div>
+            <div class="field">
+              <label for="inReportCurrency">Report Output Currency</label>
+              <select id="inReportCurrency">
+                <option value="USD" selected>USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="CNY">CNY (¥)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fx-box">
+            <div class="fx-box-head">
+              <span>Editable FX Rates (per 1 USD)</span>
+              <button type="button" class="pill" id="resetFxBtn" style="padding:3px 9px;font-size:11.5px;">Reset Defaults</button>
+            </div>
+            <div class="fx-rates-row">
+              <div class="fx-mini"><span>CNY</span><input type="number" step="0.01" data-fx="CNY" value="7.24" /></div>
+              <div class="fx-mini"><span>EUR</span><input type="number" step="0.01" data-fx="EUR" value="0.92" /></div>
+              <div class="fx-mini"><span>GBP</span><input type="number" step="0.01" data-fx="GBP" value="0.79" /></div>
+              <div class="fx-mini"><span>CAD</span><input type="number" step="0.01" data-fx="CAD" value="1.38" /></div>
+              <div class="fx-mini"><span>AUD</span><input type="number" step="0.01" data-fx="AUD" value="1.53" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">True Unit Economics</h2>
+          <p class="card-sub">Every hidden fee converted into your settlement currency in real time.</p>
+
+          <div class="kpi-grid">
+            <div class="kpi profit" id="kpiProfitCard">
+              <div class="kpi-label">Net Profit / Unit</div>
+              <div class="kpi-val" id="outNetProfit">$0.00</div>
+              <div class="kpi-hint" id="outProfitHint">Calculating...</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Net Profit Margin</div>
+              <div class="kpi-val" id="outNetMargin">0.0%</div>
+              <div class="kpi-hint" id="outMarginHint">Target 20%+ for scaling</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Break-Even ROAS</div>
+              <div class="kpi-val" id="outBreakEvenRoas">0.00x</div>
+              <div class="kpi-hint">Minimum ad return to not lose money</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Cash ROI</div>
+              <div class="kpi-val" id="outRoi">0.0%</div>
+              <div class="kpi-hint">Net profit ÷ (COGS + Ship + Ads)</div>
+            </div>
+          </div>
+
+          <div style="font-size:12.5px;font-weight:700;color:#475569;">Revenue Allocation Breakdown</div>
+          <div class="stack-bar" aria-label="Cost Breakdown Bar">
+            <div id="segCogs" class="seg-cogs"></div>
+            <div id="segShip" class="seg-ship"></div>
+            <div id="segFees" class="seg-fees"></div>
+            <div id="segAds" class="seg-ads"></div>
+            <div id="segRefund" class="seg-refund"></div>
+            <div id="segProfit" class="seg-profit"></div>
+          </div>
+
+          <div class="breakdown-list">
+            <div class="breakdown-row">
+              <span>Gross Order Revenue</span>
+              <strong id="bdRevenue">$0.00</strong>
+            </div>
+            <div class="breakdown-row">
+              <span><span class="dot seg-cogs"></span>Product COGS</span>
+              <span id="bdCogs">-$0.00</span>
+            </div>
+            <div class="breakdown-row">
+              <span><span class="dot seg-ship"></span>Shipping &amp; Packaging</span>
+              <span id="bdShip">-$0.00</span>
+            </div>
+            <div class="breakdown-row">
+              <span><span class="dot seg-fees"></span>Platform + Payment + FX Fees</span>
+              <span id="bdFees">-$0.00</span>
+            </div>
+            <div class="breakdown-row">
+              <span><span class="dot seg-ads"></span>Ad Spend (CPA)</span>
+              <span id="bdAds">-$0.00</span>
+            </div>
+            <div class="breakdown-row">
+              <span><span class="dot seg-refund"></span>Refund &amp; Return Reserve</span>
+              <span id="bdRefund">-$0.00</span>
+            </div>
+            <div class="breakdown-row">
+              <span><span class="dot seg-profit"></span>True Net Profit</span>
+              <span id="bdNet">$0.00</span>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;font-size:12.5px;font-weight:700;color:#475569;">Instant Risk Stress Tests</div>
+          <div class="stress-grid">
+            <div class="stress-item">
+              <div class="s-title">If Price Drops -10%</div>
+              <div class="s-val" id="stressPrice">$0.00</div>
+            </div>
+            <div class="stress-item">
+              <div class="s-title">If Ad CPA Rises +25%</div>
+              <div class="s-val" id="stressAds">$0.00</div>
+            </div>
+            <div class="stress-item">
+              <div class="s-title">If Refunds Hit 8%</div>
+              <div class="s-val" id="stressRefund">$0.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BATCH CSV -->
+    <section id="tab-batch" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">Batch Multi-Currency SKU Profit Audit (100% Local)</h2>
+        <p class="card-sub">
+          Drop your multi-currency SKU CSV file to instantly surface money-losing products across Shopify, Etsy, and Amazon.
+          Everything runs inside your browser — zero server upload.
+        </p>
+
+        <div class="dropzone no-print" id="csvDropzone">
+          <h3>Drop your SKU CSV file here</h3>
+          <p>Columns: sku, product, platform, sell_currency, sell_price, shipping_charged, cost_currency, unit_cost, shipping_cost, ad_cost, units, refund_rate_pct</p>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" style="display:none;" />
+          <div class="actions-row">
+            <button class="btn btn-primary" id="pickCsvBtn">Upload CSV File</button>
+            <button class="btn" id="loadSampleCsvBtn">Try 10-SKU Multi-Currency Demo</button>
+            <button class="btn" id="downloadTplBtn">Download CSV Template</button>
+          </div>
+        </div>
+
+        <div id="batchResultsWrap" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <strong style="font-size:15px;">Batch Audit Summary</strong>
+            <div class="no-print" style="display:flex;gap:8px;">
+              <button class="btn" id="exportCsvBtn">Export Profit CSV (Pro)</button>
+              <button class="btn" id="printReportBtn">Export PDF Report (Pro)</button>
+            </div>
+          </div>
+
+          <div class="summary-4">
+            <div class="kpi">
+              <div class="kpi-label">Total Revenue</div>
+              <div class="kpi-val" id="bTotalRev">$0.00</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Total Net Profit</div>
+              <div class="kpi-val" id="bTotalProfit">$0.00</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Blended Net Margin</div>
+              <div class="kpi-val" id="bOverallMargin">0.0%</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Money-Losing SKUs</div>
+              <div class="kpi-val" id="bLosingCount">0</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product</th>
+                  <th>Platform</th>
+                  <th>Sell Cur.</th>
+                  <th>Units</th>
+                  <th>Total Rev</th>
+                  <th>Net Profit</th>
+                  <th>Margin</th>
+                  <th>BE ROAS</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="batchTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="paywall-banner no-print" id="csvPaywallBanner" style="display:none;">
+            <div style="font-size:13.5px;color:#1e3a8a;font-weight:600;" id="hiddenRowsMsg"></div>
+            <button class="btn btn-primary" data-goto-tab="pricing">Unlock Lifetime Pro ($19)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRICING -->
+    <section id="tab-pricing" class="tab-panel">
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="badge-pro" style="background:#f1f5f9;color:#475569;border-color:#cbd5e1;">STARTER</div>
+          <h3 style="margin:12px 0 4px;">Free Forever</h3>
+          <p style="margin:0;font-size:13.5px;color:#64748b;">For checking individual products before launching ads.</p>
+          <div class="price-tag">$0 <span>/ forever</span></div>
+          <ul class="feature-list">
+            <li>✓ Unlimited single-SKU multi-currency calculations</li>
+            <li>✓ Shopify, Etsy, Etsy Offsite Ads &amp; Amazon FBA presets</li>
+            <li>✓ CNY / USD / EUR / GBP / CAD / AUD instant FX conversion</li>
+            <li>✓ Break-even ROAS &amp; 3 risk stress tests</li>
+            <li>✓ Batch CSV preview (first 5 SKUs)</li>
+          </ul>
+          <button class="btn" style="width:100%;" data-goto-tab="single">Use Free Calculator</button>
+        </div>
+
+        <div class="price-card featured">
+          <div class="badge-pro">ONE-TIME PAYMENT · NO SUBSCRIPTION</div>
+          <h3 style="margin:12px 0 4px;">MarginLens Lifetime Pro</h3>
+          <p style="margin:0;font-size:13.5px;color:#64748b;">Built for active cross-border sellers auditing full catalogs.</p>
+          <div class="price-tag">$19 <span>/ one-time</span></div>
+          <ul class="feature-list">
+            <li>✓ Everything in Free, forever</li>
+            <li>✓ <strong>Unlimited Batch CSV SKU Profit Auditing</strong></li>
+            <li>✓ Automatic worst-margin sorting &amp; losing-SKU red alerts</li>
+            <li>✓ Clean Profit Audit CSV &amp; printable PDF board report export</li>
+            <li>✓ 100% browser-local privacy — zero financial data uploaded</li>
+            <li>✓ 14-day no-questions-asked refund guarantee</li>
+          </ul>
+          <a class="btn btn-primary" id="buyProBtn" href="https://www.creem.io/" target="_blank" rel="noopener" style="width:100%;">
+            Get Lifetime Pro — $19
+          </a>
+        </div>
+      </div>
+
+      <div class="license-box">
+        <div>
+          <strong style="font-size:14.5px;">Already purchased a Pro License Key?</strong>
+          <div style="font-size:12.5px;color:#64748b;margin-top:2px;">Enter your key below to unlock Pro features locally on this browser.</div>
+          <div id="licenseMsg" style="font-size:12.5px;margin-top:6px;font-weight:600;"></div>
+        </div>
+        <div class="license-form">
+          <input id="licenseInput" type="text" placeholder="ML-PRO-XXXXXXXX" aria-label="License Key" />
+          <button class="btn btn-primary" id="activateLicenseBtn">Activate Pro</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO & FAQ -->
+    <section id="faq" class="seo-section">
+      <h2 class="card-title" style="font-size:20px;">Cross-Border Profit Margin FAQ</h2>
+      <p class="card-sub">Why standard e-commerce calculators overestimate your real profit by 8%–18%.</p>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>How does multi-currency FX spread hurt Shopify &amp; Etsy margins?</h4>
+          <p>When you source inventory in CNY or USD and sell in EUR, GBP, or AUD, payment gateways typically charge 1.5%–2.5% currency conversion spreads on top of standard transaction fees. MarginLens accounts for both FX conversion and platform fees automatically.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What is Break-Even ROAS and why does it matter?</h4>
+          <p>Break-Even ROAS (Return on Ad Spend) is the minimum ad return required so your order makes $0 net profit after COGS, shipping, marketplace fees, FX fees, and refund reserves. Scaling ads below this number loses money on every sale.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Is my uploaded SKU CSV financial data sent to any server?</h4>
+          <p>Never. MarginLens executes 100% of CSV parsing and financial calculations locally inside your web browser using JavaScript. Your supplier costs, margins, and SKU volumes never leave your device.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Does MarginLens support Etsy Offsite Ads and Amazon FBA fees?</h4>
+          <p>Yes. You can switch between Shopify Payments, Etsy Standard (6.5% + 3% + $0.45), Etsy + Mandatory 15% Offsite Ads, Amazon FBA (15% referral + fulfillment), or custom marketplace fee rules with one click.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 MarginLens · Built for Independent Cross-Border Sellers</div>
+      <div class="footer-links">
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="mailto:support@marginlens.app">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
